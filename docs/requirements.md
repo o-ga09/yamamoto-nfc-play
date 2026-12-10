@@ -50,13 +50,14 @@
 | NFR-03 | テスト | NFC 層を抽象化し、テストはモック/フェイクで行う。実機での読み取りは手動確認とし、結果の実データは記録しない |
 | NFR-04 | 品質 | `dart format`、`flutter analyze`、`flutter test` がエラーなし。CI(analyze / test / OSV / gitleaks)が緑 |
 | NFR-05 | UI | Cupertino。共通デザインシステム「[o-ga09's Design System](https://claude.ai/artifact/DkZFCDCjSMUpF1a4271C4c)」を使い、変えるのはカラーだけ。文字と背景のコントラストは 4.5:1 以上(ミナトの画面イメージの確認結果) |
-| NFR-06 | 対応環境 | iOS のみ。NFC 対応の iPhone の実機。最低 iOS バージョンは【未確定】U8 |
+| NFR-06 | 対応環境 | iOS のみ。NFC 対応の iPhone の実機、縦向きのみ。最低 iOS バージョンは【未確定】U8 |
 | NFR-07 | 依存 | 依存パッケージは必要最小限にし、追加理由を PR に書く。`pubspec.lock` はコミットする([.claude/rules/flutter-dart.md](../.claude/rules/flutter-dart.md)) |
 | NFR-08 | 可用性 | 通信不要でオフラインでも動く |
 
 ## 6. 対象外
 
 - Android 対応
+- iPad、画面の横向き(iPhone の縦向きのみ。オーナー決定、カメ経由の伝聞)
 - 本番公開(App Store 公開)、課金、外部公開
 - カードへの書き込み、残高やポイントなど決済に関わる処理
 - サーバーとの通信、アカウント登録、ログイン
