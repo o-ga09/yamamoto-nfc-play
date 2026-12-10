@@ -77,14 +77,12 @@ lib/
 
 画面イメージ(ミナトが作成、ダミーデータ・プレースホルダー画像。本番コードではない):
 
-| 案 | リンク |
+| 項目 | リンク |
 |---|---|
-| クリムゾン(白地に赤) | https://claude.ai/artifact/XHwKiMY3VF4mbgxkrapfYL |
-| ダーク | https://claude.ai/artifact/S44SAfHzk8WirhitSXAnaD |
-| モノクロ | https://claude.ai/artifact/9dSKqiVKn44ZjR9ppjTfTT |
+| 採用: クリムゾン案(白地に赤) | https://claude.ai/artifact/XHwKiMY3VF4mbgxkrapfYL |
 | 共通デザインシステム(o-ga09's Design System) | https://claude.ai/artifact/DkZFCDCjSMUpF1a4271C4c |
 
-カラーはオーナーが3案から選ぶ(要件 U12)。変えるのは色だけで、文字サイズ、余白、角丸、ボタンの高さは共通デザインシステムのままにする。
+カラーは、オーナーがクリムゾン案を選んだ(カメ経由で伝え聞いた内容。ぼくは元の Slack を見ていない)。不採用の案(ダーク、モノクロ)は画面イメージが残っている。クリムゾン案の主色は `#bf001a`(画面イメージの CSS より)。変えるのは色だけで、文字サイズ、余白、角丸、ボタンの高さは共通デザインシステムのままにする。
 
 ### 画面一覧(クリムゾン案の画面イメージより)
 
