@@ -8,7 +8,9 @@ class CardReadResult {
   });
 
   final String cardType;
-  final String memberNumber;
+
+  /// 読み取れない場合は null(要件U1)。
+  final String? memberNumber;
 
   /// 16進のカードID(区切りなし)。表示には [maskedCardId] を使う。
   final String cardId;

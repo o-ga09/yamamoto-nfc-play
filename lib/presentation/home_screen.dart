@@ -1,5 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../application/daily_reward_service.dart';
+import '../application/history_service.dart';
 import '../data/card_reader/card_reader.dart';
 import 'app_theme.dart';
 import 'result_screen.dart';
@@ -7,9 +9,16 @@ import 'widgets.dart';
 
 /// ① ホーム(読み取り待ち)と ④ 読み取りエラー。
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.reader});
+  const HomeScreen({
+    super.key,
+    required this.reader,
+    required this.rewards,
+    required this.history,
+  });
 
   final CardReader reader;
+  final DailyRewardService rewards;
+  final HistoryService history;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -29,10 +38,16 @@ class _HomeScreenState extends State<HomeScreen> {
       final result = await widget.reader.read();
       if (!mounted) return;
       setState(() => _reading = false);
+      await widget.history.add(result.readAt);
+      if (!mounted) return;
       await Navigator.of(context, rootNavigator: true).push(
         CupertinoPageRoute<void>(
           fullscreenDialog: true,
-          builder: (_) => ResultScreen(result: result, onRetry: _read),
+          builder: (_) => ResultScreen(
+            result: result,
+            rewards: widget.rewards,
+            onRetry: _read,
+          ),
         ),
       );
     } on CardReadException catch (e) {
@@ -88,6 +103,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final message = switch (failure) {
       CardReadFailure.unavailable =>
         'この端末ではNFCを使えないか、設定で無効になっています。設定を確認してください。',
+      CardReadFailure.unsupported =>
+        'このカードには対応していません。山本彩ファンクラブの会員ICカードをお試しください。',
       _ => 'カードがずれた可能性があります。iPhoneの上部にカードを当てたまま、もう一度お試しください。',
     };
     return Column(

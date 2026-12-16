@@ -55,3 +55,6 @@ app.*.map.json
 *.p12
 *.mobileprovision
 *.keystore
+
+# 個人・カード固有のローカル設定(コミットしない)
+ios/Flutter/Local.xcconfig

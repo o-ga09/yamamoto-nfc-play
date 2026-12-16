@@ -9,6 +9,9 @@ enum CardReadFailure {
 
   /// 端末がNFCに対応していない、または無効。
   unavailable,
+
+  /// FeliCaではない、または対応していないカード。
+  unsupported,
 }
 
 class CardReadException implements Exception {

@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../application/daily_reward_service.dart';
 import '../domain/card_read_result.dart';
 import 'app_theme.dart';
 import 'reward_screen.dart';
@@ -10,16 +11,30 @@ String formatDateTime(DateTime t) =>
 
 /// ② 読み取り結果。
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key, required this.result, required this.onRetry});
+  const ResultScreen({
+    super.key,
+    required this.result,
+    required this.rewards,
+    required this.onRetry,
+  });
 
   final CardReadResult result;
+  final DailyRewardService rewards;
   final VoidCallback onRetry;
+
+  Future<void> _openReward(BuildContext context) async {
+    final claim = await rewards.claim();
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      CupertinoPageRoute<void>(builder: (_) => RewardScreen(claim: claim)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final rows = <(String, String, bool)>[
       ('カード種別', result.cardType, false),
-      ('会員番号', result.memberNumber, true),
+      if (result.memberNumber case final n?) ('会員番号', n, true),
       ('カードID', result.maskedCardId, true),
       ('読み取り日時', formatDateTime(result.readAt), false),
     ];
@@ -61,11 +76,7 @@ class ResultScreen extends StatelessWidget {
               const Spacer(),
               AppButton(
                 label: '今日の特典を見る',
-                onPressed: () => Navigator.of(context).push(
-                  CupertinoPageRoute<void>(
-                    builder: (_) => RewardScreen(date: result.readAt),
-                  ),
-                ),
+                onPressed: () => _openReward(context),
               ),
               const SizedBox(height: AppSpacing.s3),
               AppButton(
