@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../application/daily_reward_service.dart';
+import '../application/history_service.dart';
 import '../data/card_reader/card_reader.dart';
 import 'app_theme.dart';
 import 'result_screen.dart';
@@ -8,10 +9,16 @@ import 'widgets.dart';
 
 /// ① ホーム(読み取り待ち)と ④ 読み取りエラー。
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.reader, required this.rewards});
+  const HomeScreen({
+    super.key,
+    required this.reader,
+    required this.rewards,
+    required this.history,
+  });
 
   final CardReader reader;
   final DailyRewardService rewards;
+  final HistoryService history;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -31,6 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final result = await widget.reader.read();
       if (!mounted) return;
       setState(() => _reading = false);
+      await widget.history.add(result.readAt);
+      if (!mounted) return;
       await Navigator.of(context, rootNavigator: true).push(
         CupertinoPageRoute<void>(
           fullscreenDialog: true,

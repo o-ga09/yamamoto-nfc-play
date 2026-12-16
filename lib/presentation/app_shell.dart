@@ -1,15 +1,23 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../application/daily_reward_service.dart';
+import '../application/history_service.dart';
 import '../data/card_reader/card_reader.dart';
 import 'home_screen.dart';
+import 'history_screen.dart';
 
 /// タブ「ホーム / 履歴 / 特典」。履歴・特典タブの中身は後続PR。
 class AppShell extends StatelessWidget {
-  const AppShell({super.key, required this.reader, required this.rewards});
+  const AppShell({
+    super.key,
+    required this.reader,
+    required this.rewards,
+    required this.history,
+  });
 
   final CardReader reader;
   final DailyRewardService rewards;
+  final HistoryService history;
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +36,8 @@ class AppShell extends StatelessWidget {
         ],
       ),
       tabBuilder: (context, index) => switch (index) {
-        0 => HomeScreen(reader: reader, rewards: rewards),
-        1 => const _Placeholder(title: '履歴'),
+        0 => HomeScreen(reader: reader, rewards: rewards, history: history),
+        1 => HistoryScreen(history: history),
         _ => const _Placeholder(title: '特典'),
       },
     );

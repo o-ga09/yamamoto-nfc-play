@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yamamoto_nfc_play/application/daily_reward_service.dart';
+import 'package:yamamoto_nfc_play/application/history_service.dart';
 import 'package:yamamoto_nfc_play/data/card_reader/card_reader.dart';
 import 'package:yamamoto_nfc_play/data/card_reader/fake_card_reader.dart';
+import 'package:yamamoto_nfc_play/data/store/history_store.dart';
 import 'package:yamamoto_nfc_play/data/store/receipt_store.dart';
 import 'package:yamamoto_nfc_play/main.dart';
 
@@ -10,13 +12,15 @@ import '../fake_clock.dart';
 void main() {
   final fixed = DateTime(2026, 12, 10, 9, 41);
 
-  App app(CardReader reader, {ReceiptStore? store}) => App(
-    reader: reader,
-    rewards: DailyRewardService(
-      clock: FakeClock(fixed),
-      store: store ?? InMemoryReceiptStore(),
-    ),
-  );
+  App app(CardReader reader, {ReceiptStore? store, HistoryService? history}) =>
+      App(
+        history: history ?? HistoryService(InMemoryHistoryStore()),
+        reader: reader,
+        rewards: DailyRewardService(
+          clock: FakeClock(fixed),
+          store: store ?? InMemoryReceiptStore(),
+        ),
+      );
 
   testWidgets('同じ日の2回目は「受け取り済み」と表示する', (tester) async {
     final store = InMemoryReceiptStore('2026-12-10');
@@ -124,5 +128,23 @@ void main() {
 
     expect(find.text('カードID'), findsOneWidget);
     expect(find.text('会員番号'), findsNothing);
+  });
+
+  testWidgets('読み取りに成功すると履歴タブに日時が並ぶ', (tester) async {
+    await tester.pumpWidget(app(FakeCardReader(now: () => fixed)));
+    await tester.tap(find.text('履歴'));
+    await tester.pumpAndSettle();
+    expect(find.text('まだ読み取りの記録がありません'), findsOneWidget);
+
+    await tester.tap(find.text('ホーム'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('読み取りを始める'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('閉じる'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('履歴'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2026年12月10日 9:41'), findsOneWidget);
   });
 }
