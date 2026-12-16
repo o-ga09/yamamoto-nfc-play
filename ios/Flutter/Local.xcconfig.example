@@ -1,0 +1,3 @@
+// このファイルを Local.xcconfig にコピーして、各自ローカルで値を設定する。
+// Local.xcconfig は .gitignore 済み。実際の値をコミットしないこと。
+FELICA_SYSTEM_CODE = XXXX
