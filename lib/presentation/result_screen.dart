@@ -34,7 +34,7 @@ class ResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final rows = <(String, String, bool)>[
       ('カード種別', result.cardType, false),
-      ('会員番号', result.memberNumber, true),
+      if (result.memberNumber case final n?) ('会員番号', n, true),
       ('カードID', result.maskedCardId, true),
       ('読み取り日時', formatDateTime(result.readAt), false),
     ];

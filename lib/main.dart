@@ -3,17 +3,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'application/daily_reward_service.dart';
 import 'data/card_reader/card_reader.dart';
-import 'data/card_reader/fake_card_reader.dart';
+import 'data/card_reader/felica_card_reader.dart';
 import 'data/clock/clock.dart';
 import 'data/store/receipt_store.dart';
 import 'presentation/app_shell.dart';
 import 'presentation/app_theme.dart';
 
 void main() {
-  // 実機のFeliCa実装(Spike)は別PR。それまではダミーを返すフェイクで画面を確認する。
   runApp(
     App(
-      reader: FakeCardReader(),
+      reader: FeliCaCardReader(),
       rewards: DailyRewardService(
         clock: const SystemClock(),
         store: SharedPreferencesReceiptStore(SharedPreferencesAsync()),

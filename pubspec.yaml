@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   cupertino_ui: ^1.1.8
   shared_preferences: ^2.5.6
+  nfc_manager: ^4.4.0
+  nfc_manager_felica: ^1.0.1
 
 dev_dependencies:
   flutter_test:

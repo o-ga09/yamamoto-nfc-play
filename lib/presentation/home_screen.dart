@@ -94,6 +94,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final message = switch (failure) {
       CardReadFailure.unavailable =>
         'この端末ではNFCを使えないか、設定で無効になっています。設定を確認してください。',
+      CardReadFailure.unsupported =>
+        'このカードには対応していません。山本彩ファンクラブの会員ICカードをお試しください。',
       _ => 'カードがずれた可能性があります。iPhoneの上部にカードを当てたまま、もう一度お試しください。',
     };
     return Column(

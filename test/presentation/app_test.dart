@@ -104,4 +104,25 @@ void main() {
 
     expect(find.textContaining('NFCを使えない'), findsOneWidget);
   });
+
+  testWidgets('非対応カードは専用の文言を出す', (tester) async {
+    final reader = FakeCardReader(failure: CardReadFailure.unsupported);
+    await tester.pumpWidget(app(reader));
+
+    await tester.tap(find.text('読み取りを始める'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('対応していません'), findsOneWidget);
+  });
+
+  testWidgets('会員番号が読めないときは行を出さない', (tester) async {
+    final reader = FakeCardReader(memberNumber: null, now: () => fixed);
+    await tester.pumpWidget(app(reader));
+
+    await tester.tap(find.text('読み取りを始める'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('カードID'), findsOneWidget);
+    expect(find.text('会員番号'), findsNothing);
+  });
 }
