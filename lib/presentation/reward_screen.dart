@@ -1,13 +1,14 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../application/daily_reward_service.dart';
 import 'app_theme.dart';
 import 'widgets.dart';
 
 /// ③ 日次特典。画像は権利確認(要件U5)までプレースホルダー。
 class RewardScreen extends StatelessWidget {
-  const RewardScreen({super.key, required this.date});
+  const RewardScreen({super.key, required this.claim});
 
-  final DateTime date;
+  final RewardClaim claim;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,10 @@ class RewardScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              StatusChip('★ ${date.month}月${date.day}日の特典'),
+              StatusChip(
+                '${claim.alreadyReceived ? '✓ 受け取り済み・' : '★ '}'
+                '${claim.date.month}月${claim.date.day}日の特典',
+              ),
               const SizedBox(height: AppSpacing.s4),
               AspectRatio(
                 aspectRatio: 4 / 3,
